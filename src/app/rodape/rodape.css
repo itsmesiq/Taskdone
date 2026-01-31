@@ -1,0 +1,10 @@
+#rodape{
+    width: 100%;
+    background-color: #F2F2F2;
+    text-align: center;
+    padding: 10px;
+    color: #191125;
+    
+    position: absolute;
+    bottom: 0;
+}

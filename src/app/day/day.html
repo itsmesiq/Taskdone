@@ -1,0 +1,39 @@
+<main>
+    <div class="dia">
+        <div class="info">
+            <h2>{{ acesso }}</h2>
+            <p>😊 Hoje vai ser um ótimo dia!</p>
+        </div>
+        <div class="tarefa-info">
+            <form (submit)="adicionarTarefa()">
+                <input type="text" name="titulo" class="small" placeholder="Título" [(ngModel)]="tarefa.titulo"/>
+                <input type="text" name="descricao" class="big" placeholder="Descrição" [(ngModel)]="tarefa.descricao"/>
+                <select name="prioridade" [(ngModel)]="tarefa.prioridade">
+                    <option value="" disabled selected>Prioridade</option>
+                    <option value="Baixa">Baixa</option>
+                    <option value="Média">Média</option>
+                    <option value="Alta">Alta</option>
+                </select>
+                <button type="submit" class="adicionar-tarefa">
+                    <img src="/assets/plus.svg" alt="Ícone de adicionar tarefa"/>
+                    Adicionar Tarefa
+                </button>
+            </form>
+        </div>
+
+        <div class="tarefas-list">
+            <ul>
+                <li *ngFor="let t of tarefaServ.obterTodas()">
+                    <input type="checkbox" [(ngModel)]="t.concluida"/>
+                    <div class="tarefa-conteudo" [class.concluida]="t.concluida">
+                        <h3> {{ t.titulo }} </h3>
+                        <div class="line"></div>
+                        <p> {{ t.descricao }} </p>
+                        <span class="prioridade" [ngClass]="{'alta': t.prioridade === 'Alta', 'media': t.prioridade === 'Média', 'baixa': t.prioridade === 'Baixa'}"> Prioridade: {{ t.prioridade }} </span>
+                    </div>                   
+                    <button (click)="excluir(t.titulo)"><img src="/assets/trash.svg" alt="Trash Icon"></button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
